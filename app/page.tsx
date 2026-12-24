@@ -12,6 +12,12 @@ const WHATSAPP = `https://wa.me/5542998584048?text=${encodeURIComponent(
   WHATSAPP_MESSAGE
 )}`;
 
+const SITES_WHATSAPP_MESSAGE =
+  "Olá! Tenho interesse em um site profissional a partir de R$ 999,00. Gostaria de conhecer as opções e condições de parcelamento.";
+const SITES_WHATSAPP = `https://wa.me/5542998584048?text=${encodeURIComponent(
+  SITES_WHATSAPP_MESSAGE
+)}`;
+
 const menuItems = [
   { label: "Início", href: "#inicio" },
   { label: "Serviços", href: "#servicos" },
@@ -478,6 +484,81 @@ function HomePage() {
         </div>
       </section>
 
+      {/* OFERTA DE SITES PROFISSIONAIS */}
+      <section
+        id="sites-profissionais"
+        className="relative scroll-mt-24 overflow-hidden bg-white px-6 py-20 sm:py-24"
+      >
+        <div className="pointer-events-none absolute -right-32 top-0 h-80 w-80 rounded-full bg-cyan-100/70 blur-[100px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <p className="text-xs font-extrabold tracking-[0.25em] text-[#0788dc]">
+              SUA EMPRESA NA INTERNET
+            </p>
+            <h2 className="mt-4 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-[#10243e] sm:text-5xl">
+              Um site profissional para apresentar sua empresa e conquistar
+              novas oportunidades.
+            </h2>
+            <p className="mt-5 max-w-2xl leading-8 text-slate-600">
+              Tenha uma presença digital moderna, adaptada para celulares e
+              preparada para apresentar seus serviços, fortalecer sua marca e
+              facilitar o contato com seus clientes.
+            </p>
+            <div className="mt-7 grid gap-3 sm:grid-cols-2">
+              {[
+                "Layout moderno e responsivo",
+                "Apresentação dos seus serviços",
+                "Botão de contato pelo WhatsApp",
+                "Estrutura pensada para sua empresa",
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3 text-sm font-semibold text-slate-700">
+                  <span className="mt-0.5 font-extrabold text-[#0788dc]">✓</span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="relative overflow-hidden rounded-[2rem] bg-[#0d2038] p-8 text-white shadow-2xl shadow-blue-950/15 sm:p-10">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl" />
+            <div className="relative">
+              <span className="inline-flex rounded-full border border-cyan-300/25 bg-cyan-300/10 px-4 py-2 text-[10px] font-extrabold tracking-[0.2em] text-cyan-200">
+                CONDIÇÃO ESPECIAL
+              </span>
+              <p className="mt-7 text-sm font-semibold text-slate-300">
+                Sites profissionais a partir de
+              </p>
+              <div className="mt-2 flex flex-wrap items-end gap-x-2">
+                <span className="pb-2 text-xl font-bold text-cyan-200">R$</span>
+                <span className="text-6xl font-extrabold tracking-tight sm:text-7xl">
+                  999
+                </span>
+                <span className="pb-2 text-2xl font-extrabold text-cyan-200">,00</span>
+              </div>
+              <p className="mt-3 text-sm font-semibold text-slate-200">
+                Parcele no cartão de crédito. Consulte as condições.
+              </p>
+              <p className="mt-5 text-xs leading-6 text-slate-400">
+                O valor inicial pode variar conforme o conteúdo, os recursos e
+                as necessidades de cada projeto. Solicite uma avaliação para
+                receber uma proposta adequada à sua empresa.
+              </p>
+              <a
+                href={SITES_WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-xl bg-[#087bd5] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-blue-950/20 transition hover:-translate-y-0.5 hover:bg-[#0668b5]"
+              >
+                Quero meu site profissional <span aria-hidden="true">→</span>
+              </a>
+              <p className="mt-4 text-center text-[11px] text-slate-400">
+                Atendimento direto com a equipe JKW Tech Solutions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SOBRE */}
       <section
         id="empresa"
@@ -597,16 +678,21 @@ function HomePage() {
               </h3>
 
               <p className="mt-5 text-base leading-8 text-slate-300">
-                Uma plataforma digital voltada ao mercado da construção civil,
-                criada para aproximar clientes, profissionais e empresas do
-                setor.
+                O Ache Obra é uma plataforma digital que conecta quem precisa
+                construir ou reformar a profissionais da construção civil.
+                Clientes podem buscar especialistas por cidade, conhecer
+                portfólios com fotos e vídeos e conversar diretamente pelo
+                aplicativo. Profissionais, por sua vez, podem divulgar seus
+                trabalhos, apresentar suas especialidades e ampliar suas
+                oportunidades de negócio.
               </p>
 
               <div className="mt-7 space-y-4">
                 {[
-                  "Aplicativo desenvolvido para o segmento da construção civil.",
-                  "Recursos digitais para conectar participantes do setor.",
-                  "Projeto próprio desenvolvido pela equipe da JKW Tech.",
+                  "Busca por profissionais e serviços por cidade e região.",
+                  "Perfis com portfólios, avaliações e recursos de verificação.",
+                  "Chat, organização de orçamentos e listas de materiais.",
+                  "Assistente Jisa com inteligência artificial voltada à construção.",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3">
                     <span className="mt-0.5 text-lg font-bold text-cyan-300">
@@ -620,8 +706,9 @@ function HomePage() {
               </div>
 
               <p className="mt-8 border-l-2 border-orange-400 pl-4 text-sm font-semibold leading-6 text-slate-200">
-                Conheça uma plataforma criada para aproximar clientes,
-                profissionais e empresas da construção civil.
+                Uma solução desenvolvida pela JKW Tech para tornar a busca por
+                serviços, a divulgação profissional e a organização da obra
+                mais simples em um só ambiente digital.
               </p>
 
               <a
@@ -745,7 +832,12 @@ function AcheObraPage() {
               <span className="mt-3 block text-3xl leading-tight text-white sm:text-4xl">Conexões que movimentam a construção civil.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
-              Uma plataforma digital criada para aproximar clientes, profissionais e empresas do setor da construção civil, facilitando o encontro entre quem precisa de um serviço e quem pode realizá-lo.
+              O Ache Obra conecta clientes a profissionais da construção civil
+              em sua cidade e região. Pelo aplicativo, é possível pesquisar
+              especialistas, conhecer portfólios com fotos e vídeos, consultar
+              avaliações e conversar diretamente para alinhar os detalhes do
+              serviço. Para profissionais, é uma vitrine digital para divulgar
+              trabalhos, apresentar especialidades e receber oportunidades.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={ACHE_OBRA_WHATSAPP} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-orange-500 px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-orange-950/20 transition hover:-translate-y-0.5 hover:bg-orange-400">Quero saber mais →</a>
@@ -763,13 +855,13 @@ function AcheObraPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-extrabold tracking-[0.25em] text-[#087bd5]">SOBRE A PLATAFORMA</p>
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Um ambiente digital pensado para o setor de obras.</h2>
-            <p className="mt-5 leading-8 text-slate-600">O Ache Obra foi idealizado e desenvolvido pela JKW Tech com o propósito de facilitar a conexão entre os diferentes participantes do mercado da construção civil.</p>
+            <p className="mt-5 leading-8 text-slate-600">Idealizado e desenvolvido pela JKW Tech, o Ache Obra reúne em um só aplicativo recursos para aproximar clientes e profissionais, divulgar serviços e apoiar a organização das etapas de uma obra. A plataforma combina busca por cidade, portfólios visuais, comunicação pelo chat, ferramentas para orçamentos e listas de materiais, além da assistente de inteligência artificial Jisa.</p>
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {[
-              { title: "Para clientes", text: "Encontre profissionais e empresas para atender às necessidades da sua obra." },
-              { title: "Para profissionais", text: "Apresente seus serviços e amplie suas oportunidades de encontrar novos clientes." },
-              { title: "Para empresas", text: "Tenha mais um canal digital para divulgar sua atuação e se conectar ao mercado." },
+              { title: "Para clientes", text: "Pesquise profissionais por cidade, veja fotos e vídeos de trabalhos realizados, consulte avaliações e converse pelo aplicativo para alinhar sua obra." },
+              { title: "Para profissionais", text: "Crie sua vitrine digital, divulgue serviços e especialidades, publique seu portfólio e amplie suas oportunidades de receber contatos e orçamentos." },
+              { title: "Para empresas", text: "Apresente sua atuação ao público da construção civil e utilize um canal digital adicional para divulgar seus serviços e fortalecer sua presença no setor." },
             ].map((item) => (
               <article key={item.title} className="rounded-2xl border border-slate-200 bg-[#f7faff] p-8">
                 <h3 className="text-xl font-extrabold text-[#10243e]">{item.title}</h3>
@@ -777,6 +869,42 @@ function AcheObraPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-6 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-extrabold tracking-[0.25em] text-[#087bd5]">RECURSOS DA PLATAFORMA</p>
+            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#10243e] sm:text-4xl">
+              Mais organização e conexão em cada etapa da obra.
+            </h2>
+            <p className="mt-5 leading-8 text-slate-600">
+              Além de aproximar clientes e profissionais, o Ache Obra oferece
+              ferramentas digitais para apresentar trabalhos, trocar
+              informações e organizar necessidades da construção.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: "Busca por cidade e região", text: "Encontre profissionais e serviços considerando a localização da sua obra." },
+              { title: "Portfólios visuais", text: "Conheça fotos, vídeos, especialidades e informações apresentadas pelos profissionais." },
+              { title: "Chat integrado", text: "Converse diretamente pelo aplicativo para esclarecer dúvidas e combinar detalhes." },
+              { title: "Orçamentos", text: "Organize informações do cliente, do profissional e do serviço para preparar propostas mais claras." },
+              { title: "Lista de materiais", text: "Monte listas com itens, quantidades e observações para apoiar o planejamento das compras." },
+              { title: "Assistente Jisa", text: "Conheça a assistente de inteligência artificial criada para apoiar dúvidas e organização relacionadas à construção." },
+            ].map((item) => (
+              <article key={item.title} className="rounded-2xl border border-slate-200 bg-[#f7faff] p-7 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#10243e] text-lg font-extrabold text-cyan-300">✓</span>
+                <h3 className="mt-5 text-lg font-extrabold text-[#10243e]">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mx-auto mt-7 max-w-3xl text-center text-xs leading-6 text-slate-500">
+            A disponibilidade de recursos pode variar conforme o perfil, as
+            configurações e as funcionalidades habilitadas no aplicativo.
+          </p>
         </div>
       </section>
 
