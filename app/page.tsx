@@ -265,7 +265,7 @@ function HomePage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200 bg-white/80 px-4 py-2 text-[11px] font-extrabold tracking-[0.16em] text-[#087bd5] shadow-sm">
               <span className="h-2 w-2 rounded-full bg-cyan-500" />
-              DESENVOLVIMENTO DE SOFTWARE
+              DESENVOLVIMENTO DE SITES E SOFTWARE'S
             </div>
 
             <h1 className="mt-7 max-w-2xl text-[2.8rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-[#10243e] sm:text-6xl lg:text-[4.25rem]">
