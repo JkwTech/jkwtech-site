@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
@@ -19,32 +18,34 @@ export const metadata: Metadata = {
   description: "Desenvolvimento de Sites, Aplicativos e Sistemas",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}
 
-        {/* Google Ads - JKW Tech */}
+        {/* Google Tag (gtag.js) - Google Ads + Google Analytics 4 */}
         <Script
-          id="google-ads-init"
+          src="https://www.googletagmanager.com/gtag/js?id=G-C544PCPDMC"
           strategy="afterInteractive"
-        >
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+
             gtag('config', 'AW-989001272');
+            gtag('config', 'G-C544PCPDMC');
           `}
         </Script>
-
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=AW-989001272"
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   );
